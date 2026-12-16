@@ -1,2 +1,10 @@
 node=zeus gpu=1 NVIDIA RTX A6000, 49140 MiB start=2026-12-16 05:14:09 cmd=[code/e3_dsr.py train --m 160 --sk-tag dsrBa1b --echo 1 --n-train 0 --bs 14 --dec-blocks 4 --val-every 100 --names heap_fix --steps 20000 --giveup-step 12000 --wall-min 1380]
 E1_N=160 E2_CHUNK=20 E3_ADDR=1 E3_ADDR_SCALE=1.0 E3_ARGCODE=1 E3_W=3 KV_SNAP=/mnt/nas/xiangzhg/models/Qwen3.5-4B 
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 130/723 [00:00<00:00, 1297.97it/s]Loading weights:  36%|███▌      | 260/723 [00:00<00:00, 1150.44it/s]Loading weights:  52%|█████▏    | 379/723 [00:00<00:00, 1161.65it/s]Loading weights:  98%|█████████▊| 706/723 [00:00<00:00, 1955.94it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 1689.23it/s]
+model loaded; cmd=train bs=14 gpu=NVIDIA RTX A6000 echo=1
+=== train heap_fix seed 0
+interface round trip on the 200 validation outputs: 200/200
+validation: 200 items, 102 must change (copying alone scores 0.490)
+  step   100 align 1.7987 task 0.3276 val_em 0.450 code_em 0.000 wrong_numbers 0.0998 val_changed 0.000 (6.99s/step)
+  step   200 align 0.6353 task 0.3217 val_em 0.445 code_em 0.000 wrong_numbers 0.0317 val_changed 0.000 (6.91s/step)
