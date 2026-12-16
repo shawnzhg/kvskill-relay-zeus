@@ -8,3 +8,6 @@ interface round trip on the 200 validation outputs: 200/200
 validation: 200 items, 102 must change (copying alone scores 0.490)
   step   100 align 1.7987 task 0.3276 val_em 0.450 code_em 0.000 wrong_numbers 0.0998 val_changed 0.000 (6.99s/step)
   step   200 align 0.6353 task 0.3217 val_em 0.445 code_em 0.000 wrong_numbers 0.0317 val_changed 0.000 (6.91s/step)
+  step   300 align 0.4281 task 0.3258 val_em 0.470 code_em 0.000 wrong_numbers 0.0238 val_changed 0.000 (6.85s/step)
+  step   400 align 0.3685 task 0.3368 val_em 0.435 code_em 0.000 wrong_numbers 0.0223 val_changed 0.000 (6.65s/step)
+  step   500 align 0.3447 task 0.3029 val_em 0.435 code_em 0.000 wrong_numbers 0.0251 val_changed 0.000 (6.54s/step)
