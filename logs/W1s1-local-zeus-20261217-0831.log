@@ -7,3 +7,7 @@ model loaded; cmd=train bs=24 gpu=NVIDIA RTX A6000 echo=1
 interface round trip on the 200 validation outputs: 200/200
 validation: 200 items, 200 must change (copying alone scores 0.000)
   step   100 align 0.8469 task 0.1384 val_em 0.140 code_em 0.000 wrong_numbers 0.0708 val_changed 0.140 (4.17s/step)
+  step   200 align 0.3803 task 0.0941 val_em 0.510 code_em 0.000 wrong_numbers 0.0282 val_changed 0.510 (4.16s/step)
+  step   300 align 0.3418 task 0.0314 val_em 0.885 code_em 0.000 wrong_numbers 0.0172 val_changed 0.885 (4.17s/step)
+  step   400 align 0.1895 task 0.0137 val_em 0.960 code_em 0.030 wrong_numbers 0.0107 val_changed 0.960 (4.17s/step)
+  step   500 align 0.1163 task 0.0063 val_em 0.975 code_em 0.040 wrong_numbers 0.0073 val_changed 0.975 (4.17s/step)
