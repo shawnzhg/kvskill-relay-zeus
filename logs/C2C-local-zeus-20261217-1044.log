@@ -1,2 +1,38 @@
 node=zeus gpu=1 NVIDIA RTX A6000, 49140 MiB start=2026-12-17 10:44:44 cmd=[code/run_seq.py code/e1_c2c.py --debug :: code/e1_c2c.py]
 KV_SNAP=/mnt/nas/xiangzhg/models/Qwen3.5-4B 
+[run_seq] start 10:44:44: code/e1_c2c.py --debug
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  92%|█████████▏| 666/723 [00:00<00:00, 6658.77it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 7051.45it/s]
+/mnt/nas/xiangzhg/kvskill-relay-code/code/e1_c2c.py:227: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  curve.append((step, round(float(loss), 4), acc))
+kv lr 0.0001 E1>E2 val 0.92 [(20, 0.0828, 0.92)] (30s)
+kv lr 0.001 E1>E2 val 0.0 [(20, 1.2725, 0.0)] (39s)
+kv lr grid {0.0001: 0.92, 0.001: 0.0} -> lr 0.0001
+kv:E1>E2 no_fusion=0.00 c2c_N256=0.95 c2c_N256_val=0.92 (51s)
+kv:E1>E3 no_fusion=0.00 c2c_N256=0.60 c2c_N256_val=0.50 (61s)
+kv shared fuser, held-out predecessor E1: held-out mean 0.000, trained mean 0.000 (86s)
+kv mean: {"no_fusion": 0.0, "c2c_N256": 0.7749999999999999, "c2c_N256_val": 0.71, "shared_held_out": 0.0, "shared_trained": 0.0}
+done in 86s
+[run_seq] exit 0 after 90s
+[run_seq] start 10:46:13: code/e1_c2c.py
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  98%|█████████▊| 706/723 [00:00<00:00, 7057.84it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 7164.99it/s]
+/mnt/nas/xiangzhg/kvskill-relay-code/code/e1_c2c.py:227: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  curve.append((step, round(float(loss), 4), acc))
+kv lr 0.0001 E1>E2 val 1.0 [(100, 0.0003, 1.0), (200, 0.0002, 1.0), (300, 0.0002, 1.0)] (125s)
+kv lr 0.0001 E1>E3 val 1.0 [(100, 0.0001, 0.99), (200, 0.0001, 1.0), (300, 0.0, 1.0)] (232s)
+kv lr 0.001 E1>E2 val 0.54 [(100, 0.0231, 0.23), (200, 0.0041, 0.48), (300, 0.0067, 0.54)] (339s)
+kv lr 0.001 E1>E3 val 1.0 [(100, 0.0557, 0.84), (200, 0.0035, 0.99), (300, 0.0, 1.0)] (446s)
+kv lr grid {0.0001: 1.0, 0.001: 0.77} -> lr 0.0001
+kv:E1>E2 no_fusion=0.00 c2c_N256=1.00 c2c_N256_val=1.00 (555s)
+kv:E1>E3 no_fusion=0.00 c2c_N256=1.00 c2c_N256_val=1.00 (666s)
+kv:E1>P1 no_fusion=0.00 c2c_N256=1.00 c2c_N256_val=1.00 (776s)
+kv:E1>P2 no_fusion=0.00 c2c_N256=1.00 c2c_N256_val=1.00 (886s)
+kv:E1>P3 no_fusion=0.00 c2c_N256=1.00 c2c_N256_val=1.00 (996s)
+kv:P1>E1 no_fusion=0.00 c2c_N256=0.99 c2c_N256_val=1.00 (1106s)
+kv:P1>E2 no_fusion=0.00 c2c_N256=1.00 c2c_N256_val=1.00 (1216s)
+kv:P1>E3 no_fusion=0.00 c2c_N256=0.68 c2c_N256_val=0.60 (1326s)
+kv:P1>P2 no_fusion=0.00 c2c_N256=1.00 c2c_N256_val=1.00 (1436s)
+kv:P1>P3 no_fusion=0.00 c2c_N256=1.00 c2c_N256_val=1.00 (1546s)
