@@ -36,3 +36,8 @@ kv:P1>E2 no_fusion=0.00 c2c_N256=1.00 c2c_N256_val=1.00 (1216s)
 kv:P1>E3 no_fusion=0.00 c2c_N256=0.68 c2c_N256_val=0.60 (1326s)
 kv:P1>P2 no_fusion=0.00 c2c_N256=1.00 c2c_N256_val=1.00 (1436s)
 kv:P1>P3 no_fusion=0.00 c2c_N256=1.00 c2c_N256_val=1.00 (1546s)
+kv shared fuser, held-out predecessor E1: held-out mean 0.000, trained mean 0.954 (2096s)
+kv shared fuser, held-out predecessor P1: held-out mean 0.000, trained mean 0.806 (2645s)
+kv mean: {"no_fusion": 0.0, "c2c_N256": 0.967, "c2c_N256_val": 0.96, "shared_held_out": 0.0, "shared_trained": 0.88}
+done in 2645s
+[run_seq] exit 0 after 2649s
