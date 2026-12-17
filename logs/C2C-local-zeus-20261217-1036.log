@@ -1,3 +1,41 @@
 node=zeus gpu=1 NVIDIA RTX A6000, 49140 MiB start=2026-12-17 10:36:41 cmd=[code/run_seq.py code/e1_c2c.py --debug :: code/e1_c2c.py]
 KV_SNAP=/mnt/nas/xiangzhg/models/Qwen3.5-4B 
 [run_seq] start 10:36:41: code/e1_c2c.py --debug
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  87%|████████▋ | 626/723 [00:00<00:00, 6227.40it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 6406.89it/s]
+/mnt/nas/xiangzhg/kvskill-relay-code/code/e1_c2c.py:222: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  curve.append((step, round(float(loss), 4), acc))
+kv lr 0.0001 E1>E2 val 0.92 [(20, 0.0828, 0.92)] (30s)
+kv lr 0.001 E1>E2 val 0.0 [(20, 1.2725, 0.0)] (39s)
+kv lr grid {0.0001: 0.92, 0.001: 0.0} -> lr 0.0001
+kv:E1>E2 no_fusion=0.00 c2c_N256=0.95 c2c_N256_val=0.92 (50s)
+kv:E1>E3 no_fusion=0.00 c2c_N256=0.60 c2c_N256_val=0.50 (61s)
+kv shared fuser, held-out predecessor E1: held-out mean 0.000, trained mean 0.000 (85s)
+kv mean: {"no_fusion": 0.0, "c2c_N256": 0.7749999999999999, "c2c_N256_val": 0.71, "shared_held_out": 0.0, "shared_trained": 0.0}
+done in 85s
+[run_seq] exit 0 after 89s
+[run_seq] start 10:38:10: code/e1_c2c.py
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  87%|████████▋ | 628/723 [00:00<00:00, 6182.03it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 6421.89it/s]
+/mnt/nas/xiangzhg/kvskill-relay-code/code/e1_c2c.py:222: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  curve.append((step, round(float(loss), 4), acc))
+kv lr 0.0001 E1>E2 val 1.0 [(100, 0.0003, 1.0), (200, 0.0002, 1.0), (300, 0.0002, 1.0)] (123s)
+Traceback (most recent call last):
+  File "/mnt/nas/xiangzhg/kvskill-relay-code/code/e1_c2c.py", line 338, in <module>
+    main()
+  File "/mnt/nas/xiangzhg/kvskill-relay-code/code/e1_c2c.py", line 276, in main
+    best, curve = train(lm, c2c, [(S[A], S[B], d)], (S[A], S[B], V, [T.apply_chain([A, B], x) for x in V]),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nas/xiangzhg/kvskill-relay-code/code/e1_c2c.py", line 213, in train
+    loss = c2c_loss(lm, c2c, A, B, d.P[idx].to(lm.device), d.Y[idx].to(lm.device))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nas/xiangzhg/kvskill-relay-code/code/e1_c2c.py", line 161, in c2c_loss
+    return nn.functional.cross_entropy(logits.reshape(-1, logits.shape[-1]), Y.reshape(-1))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nas/xiangzhg/envs/kvskillv2-py312/lib/python3.12/site-packages/torch/nn/functional.py", line 3462, in cross_entropy
+    return torch._C._nn.cross_entropy_loss(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 244.00 MiB. GPU 0 has a total capacity of 47.41 GiB of which 123.69 MiB is free. Including non-PyTorch memory, this process has 47.28 GiB memory in use. Of the allocated memory 46.75 GiB is allocated by PyTorch, and 213.61 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[run_seq] exit 1 after 140s
