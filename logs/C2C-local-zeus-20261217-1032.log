@@ -1,2 +1,20 @@
 node=zeus gpu=1 NVIDIA RTX A6000, 49140 MiB start=2026-12-17 10:32:29 cmd=[code/run_seq.py code/e1_c2c.py --debug :: code/e1_c2c.py]
 KV_SNAP=/mnt/nas/xiangzhg/models/Qwen3.5-4B 
+[run_seq] start 10:32:29: code/e1_c2c.py --debug
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  71%|███████▏  | 516/723 [00:00<00:00, 5158.52it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 5266.21it/s]
+/mnt/nas/xiangzhg/kvskill-relay-code/code/e1_c2c.py:222: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  curve.append((step, round(float(loss), 4), acc))
+kv lr 0.0001 E1>E2 val 0.92 [(20, 0.0828, 0.92)] (179s)
+kv lr 0.001 E1>E2 val 0.0 [(20, 1.2725, 0.0)] (189s)
+kv lr grid {0.0001: 0.92, 0.001: 0.0} -> lr 0.0001
+kv:E1>E2 no_fusion=0.00 c2c_N256=0.95 c2c_N256_val=0.92 (201s)
+Traceback (most recent call last):
+  File "/mnt/nas/xiangzhg/kvskill-relay-code/code/e1_c2c.py", line 338, in <module>
+    main()
+  File "/mnt/nas/xiangzhg/kvskill-relay-code/code/e1_c2c.py", line 303, in main
+    json.dump(res, open(out + ".partial", "w"))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/nas/xiangzhg/kvskill-relay-code/runs/e1/eval/c2c_s0_debug.json.partial'
+[run_seq] exit 1 after 205s
