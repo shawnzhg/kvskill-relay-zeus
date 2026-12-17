@@ -1,0 +1,3 @@
+node=zeus gpu=1 NVIDIA RTX A6000, 49140 MiB start=2026-12-17 10:36:41 cmd=[code/run_seq.py code/e1_c2c.py --debug :: code/e1_c2c.py]
+KV_SNAP=/mnt/nas/xiangzhg/models/Qwen3.5-4B 
+[run_seq] start 10:36:41: code/e1_c2c.py --debug
