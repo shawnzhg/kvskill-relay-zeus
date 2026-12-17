@@ -1,0 +1,2 @@
+node=zeus gpu=1 NVIDIA RTX A6000, 49140 MiB start=2026-12-17 08:31:07 cmd=[code/e3_dsr.py train --m 56 --seed 1 --sk-tag dsrBs1 --echo 1 --n-train 0 --bs 24 --dec-blocks 4 --val-every 100 --names heap_app,heap_rr,heap_fix --steps 20000 --giveup-step 6000 --stop-em 0.995 --wall-min 1300]
+E1_N=56 E2_CHUNK=7 E3_HEAPMIX=1 E3_SIZEMIN=24 E3_SIZEMIN_P=0.5 E3_W=1 KV_SNAP=/mnt/nas/xiangzhg/models/Qwen3.5-4B 
