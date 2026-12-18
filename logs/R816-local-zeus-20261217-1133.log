@@ -410,3 +410,13 @@ validation: 200 items, 95 must change (copying alone scores 0.525)
   step 19100 align 0.4565 task 0.1294 val_em 0.750 code_em 0.110 wrong_numbers 0.0449 val_changed 0.526 (2.17s/step)
   step 19200 align 0.2475 task 0.0405 val_em 0.745 code_em 0.110 wrong_numbers 0.0437 val_changed 0.505 (2.17s/step)
   step 19300 align 0.2587 task 0.0469 val_em 0.735 code_em 0.115 wrong_numbers 0.0452 val_changed 0.505 (2.17s/step)
+  step 19400 align 0.3033 task 0.0774 val_em 0.740 code_em 0.115 wrong_numbers 0.0446 val_changed 0.516 (2.17s/step)
+  step 19500 align 0.2456 task 0.0322 val_em 0.730 code_em 0.120 wrong_numbers 0.0446 val_changed 0.495 (2.17s/step)
+  step 19600 align 0.2638 task 0.0476 val_em 0.720 code_em 0.100 wrong_numbers 0.0454 val_changed 0.495 (2.17s/step)
+  step 19700 align 0.3513 task 0.0785 val_em 0.750 code_em 0.125 wrong_numbers 0.0430 val_changed 0.516 (2.17s/step)
+  step 19800 align 0.3339 task 0.0765 val_em 0.720 code_em 0.130 wrong_numbers 0.0446 val_changed 0.484 (2.17s/step)
+  step 19900 align 0.2468 task 0.0387 val_em 0.750 code_em 0.110 wrong_numbers 0.0440 val_changed 0.516 (2.17s/step)
+  step 20000 align 0.3896 task 0.1123 val_em 0.740 code_em 0.115 wrong_numbers 0.0442 val_changed 0.495 (2.17s/step)
+saved /mnt/nas/xiangzhg/kvskill-relay-code/runs/e2_n16c2/skills_n3k16c/m16_both_dsrR16/heap_fix_s0.pt val_em=0.707 steps=20000
+done
+[run_seq] exit 0 after 43429s
