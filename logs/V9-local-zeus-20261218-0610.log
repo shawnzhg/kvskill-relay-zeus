@@ -1,3 +1,13 @@
 node=zeus gpu=1 NVIDIA RTX A6000, 49140 MiB start=2026-12-18 06:10:29 cmd=[code/run_seq.py E1_N=56 E2_CHUNK=7 E3_VSET=1,13,25,37,49,61,73,85,97 code/e3_dsr.py train --names heap_fix --m 56 --tag n3k16c --sk-tag dsrV9 --echo 1 --n-train 0 --bs 16 --dec-blocks 4 --val-every 100 --steps 20000 --giveup-step 6000 --wall-min 1380]
 E1_K=102 E1_KFMT=num3 E3_ARGCODE=1 E3_CELL=1 E3_HEAPMIX=1 KV_SNAP=/mnt/nas/xiangzhg/models/Qwen3.5-4B 
 [run_seq] start 06:10:29: code/e3_dsr.py train --names heap_fix --m 56 --tag n3k16c --sk-tag dsrV9 --echo 1 --n-train 0 --bs 16 --dec-blocks 4 --val-every 100 --steps 20000 --giveup-step 6000 --wall-min 1380
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  16%|█▋        | 118/723 [00:00<00:00, 1155.64it/s]Loading weights:  33%|███▎      | 235/723 [00:00<00:00, 1153.29it/s]Loading weights:  49%|████▉     | 354/723 [00:00<00:00, 1164.40it/s]Loading weights:  88%|████████▊ | 638/723 [00:00<00:00, 1818.41it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 1713.22it/s]
+model loaded; cmd=train bs=16 gpu=NVIDIA RTX A6000 echo=1
+=== train heap_fix seed 0
+interface round trip on the 200 validation outputs: 192/200
+validation: 200 items, 120 must change (copying alone scores 0.400)
+  step   100 align 0.7163 task 0.2114 val_em 0.330 code_em 0.000 wrong_numbers 0.0803 val_changed 0.000 by_level 0:0.00 1:0.00 2:0.00 3:0.00 4:0.00 (3.99s/step)
+  step   200 align 0.6517 task 0.2574 val_em 0.345 code_em 0.000 wrong_numbers 0.0510 val_changed 0.000 by_level 0:0.00 1:0.00 2:0.00 3:0.00 4:0.00 (3.98s/step)
+  step   300 align 0.4227 task 0.1452 val_em 0.345 code_em 0.000 wrong_numbers 0.0443 val_changed 0.000 by_level 0:0.00 1:0.00 2:0.00 3:0.00 4:0.00 (3.98s/step)
+  step   400 align 0.3563 task 0.1672 val_em 0.365 code_em 0.000 wrong_numbers 0.0423 val_changed 0.000 by_level 0:0.00 1:0.00 2:0.00 3:0.00 4:0.00 (3.98s/step)
