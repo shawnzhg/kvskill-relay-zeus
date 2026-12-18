@@ -1,2 +1,25 @@
 node=zeus gpu=1 NVIDIA RTX A6000, 49140 MiB start=2026-12-18 06:05:51 cmd=[code/run_seq.py E1_N=56 E2_CHUNK=7 E3_VSET=1,13,25,37,49,61,73,85,97 code/e3_dsr.py train --names heap_fix --m 56 --tag n3k16c --sk-tag dsrV9 --echo 1 --n-train 0 --bs 24 --dec-blocks 4 --val-every 100 --steps 20000 --giveup-step 6000 --wall-min 1380]
 E1_K=102 E1_KFMT=num3 E3_ARGCODE=1 E3_CELL=1 E3_HEAPMIX=1 KV_SNAP=/mnt/nas/xiangzhg/models/Qwen3.5-4B 
+[run_seq] start 06:05:51: code/e3_dsr.py train --names heap_fix --m 56 --tag n3k16c --sk-tag dsrV9 --echo 1 --n-train 0 --bs 24 --dec-blocks 4 --val-every 100 --steps 20000 --giveup-step 6000 --wall-min 1380
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  16%|█▋        | 118/723 [00:00<00:00, 1129.66it/s]Loading weights:  33%|███▎      | 238/723 [00:00<00:00, 1167.80it/s]Loading weights:  49%|████▉     | 355/723 [00:00<00:00, 1127.72it/s]Loading weights:  89%|████████▉ | 643/723 [00:00<00:00, 1799.82it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 1692.86it/s]
+model loaded; cmd=train bs=24 gpu=NVIDIA RTX A6000 echo=1
+=== train heap_fix seed 0
+interface round trip on the 200 validation outputs: 192/200
+validation: 200 items, 120 must change (copying alone scores 0.400)
+Traceback (most recent call last):
+  File "/mnt/nas/xiangzhg/kvskill-relay-code/code/e3_dsr.py", line 1147, in <module>
+    main()
+  File "/mnt/nas/xiangzhg/kvskill-relay-code/code/e3_dsr.py", line 1143, in main
+    {"train": cmd_train, "chain": cmd_chain, "mono_train": cmd_mono_train, "mono_chain": cmd_mono_chain, "items": cmd_items, "passdiag": cmd_passdiag}[a.cmd](a, lm)
+  File "/mnt/nas/xiangzhg/kvskill-relay-code/code/e3_dsr.py", line 645, in cmd_train
+    logits = R.dec_logits(lm, it, zs, ysel)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nas/xiangzhg/kvskill-relay-code/code/e2_run.py", line 199, in dec_logits
+    return dec_logits(lm, b, z.reshape(-1, b.m, z.shape[-1]), y_ids.flatten(0, 1))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nas/xiangzhg/kvskill-relay-code/code/e2_run.py", line 207, in dec_logits
+    return lm.head(h[:, -n:]).float()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.84 GiB. GPU 0 has a total capacity of 47.41 GiB of which 1.19 GiB is free. Including non-PyTorch memory, this process has 46.21 GiB memory in use. Of the allocated memory 44.49 GiB is allocated by PyTorch, and 1.40 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[run_seq] exit 1 after 65s
