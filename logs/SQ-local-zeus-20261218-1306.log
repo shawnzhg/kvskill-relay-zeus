@@ -148,3 +148,34 @@ validation: 200 items, 200 must change (copying alone scores 0.000)
   step  1700 align 0.1119 task 0.0000 val_em 1.000 code_em 0.005 wrong_numbers 0.0101 val_changed 1.000 (0.88s/step)
   step  1800 align 0.1390 task 0.0000 val_em 0.980 code_em 0.020 wrong_numbers 0.0109 val_changed 0.980 (0.88s/step)
   step  1900 align 0.1254 task 0.0000 val_em 0.995 code_em 0.015 wrong_numbers 0.0079 val_changed 0.995 (0.88s/step)
+  step  2000 align 0.1399 task 0.0000 val_em 1.000 code_em 0.025 wrong_numbers 0.0089 val_changed 1.000 (0.87s/step)
+  step  2100 align 0.1529 task 0.0000 val_em 1.000 code_em 0.025 wrong_numbers 0.0077 val_changed 1.000 (0.87s/step)
+  step  2200 align 0.1351 task 0.0000 val_em 1.000 code_em 0.020 wrong_numbers 0.0070 val_changed 1.000 (0.87s/step)
+saved /mnt/nas/xiangzhg/kvskill-relay-code/runs/e2_n56c7/skills_n3k16c/m56_both_dsrOsq/queue_enq_s0.pt val_em=0.993 steps=2200
+done
+[run_seq] exit 0 after 1948s
+[run_seq] start 16:10:00: code/e3_dsr.py train --names queue_deq --m 56 --tag n3k16c --sk-tag dsrOsq --echo 1 --n-train 0 --bs 24 --dec-blocks 4 --val-every 100 --steps 8000 --giveup-step 4000
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 120/723 [00:00<00:00, 1177.33it/s]Loading weights:  33%|███▎      | 239/723 [00:00<00:00, 1183.04it/s]Loading weights:  50%|████▉     | 358/723 [00:00<00:00, 1170.59it/s]Loading weights:  91%|█████████▏| 660/723 [00:00<00:00, 1892.32it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 1736.15it/s]
+model loaded; cmd=train bs=24 gpu=NVIDIA RTX A6000 echo=1
+=== train queue_deq seed 0
+oracle code book runs/e2/analysis/cbook_n3k16c.pt: the encoder and decoder are not used
+validation: 200 items, 200 must change (copying alone scores 0.000)
+  step   100 align 0.4430 task 0.0000 val_em 0.305 code_em 0.000 wrong_numbers 0.1140 val_changed 0.305 (0.89s/step)
+  step   200 align 0.3070 task 0.0000 val_em 0.745 code_em 0.000 wrong_numbers 0.0873 val_changed 0.745 (0.89s/step)
+  step   300 align 0.2755 task 0.0000 val_em 0.865 code_em 0.010 wrong_numbers 0.0572 val_changed 0.865 (0.89s/step)
+  step   400 align 0.2212 task 0.0000 val_em 0.960 code_em 0.020 wrong_numbers 0.0421 val_changed 0.960 (0.88s/step)
+  step   500 align 0.2140 task 0.0000 val_em 0.975 code_em 0.000 wrong_numbers 0.0354 val_changed 0.975 (0.88s/step)
+  step   600 align 0.2117 task 0.0000 val_em 0.960 code_em 0.000 wrong_numbers 0.0257 val_changed 0.960 (0.88s/step)
+  step   700 align 0.2412 task 0.0000 val_em 0.965 code_em 0.000 wrong_numbers 0.0274 val_changed 0.965 (0.88s/step)
+  step   800 align 0.1690 task 0.0000 val_em 0.960 code_em 0.005 wrong_numbers 0.0207 val_changed 0.960 (0.88s/step)
+  step   900 align 0.1834 task 0.0000 val_em 0.975 code_em 0.015 wrong_numbers 0.0191 val_changed 0.975 (0.88s/step)
+  step  1000 align 0.1741 task 0.0000 val_em 0.965 code_em 0.035 wrong_numbers 0.0157 val_changed 0.965 (0.88s/step)
+  step  1100 align 0.1598 task 0.0000 val_em 0.965 code_em 0.040 wrong_numbers 0.0135 val_changed 0.965 (0.87s/step)
+  step  1200 align 0.1762 task 0.0000 val_em 0.965 code_em 0.030 wrong_numbers 0.0144 val_changed 0.965 (0.87s/step)
+  step  1300 align 0.1692 task 0.0000 val_em 0.965 code_em 0.040 wrong_numbers 0.0104 val_changed 0.965 (0.87s/step)
+  step  1400 align 0.1686 task 0.0000 val_em 0.970 code_em 0.040 wrong_numbers 0.0120 val_changed 0.970 (0.87s/step)
+  step  1500 align 0.1849 task 0.0000 val_em 0.985 code_em 0.060 wrong_numbers 0.0092 val_changed 0.985 (0.87s/step)
+  step  1600 align 0.1224 task 0.0000 val_em 0.980 code_em 0.055 wrong_numbers 0.0100 val_changed 0.980 (0.87s/step)
+  step  1700 align 0.1040 task 0.0000 val_em 0.975 code_em 0.045 wrong_numbers 0.0110 val_changed 0.975 (0.87s/step)
+  step  1800 align 0.1318 task 0.0000 val_em 0.970 code_em 0.050 wrong_numbers 0.0106 val_changed 0.970 (0.87s/step)
