@@ -65,3 +65,11 @@ validation: 200 items, 120 must change (copying alone scores 0.400)
   step  5600 align 0.2026 task 0.0560 val_em 0.415 code_em 0.010 wrong_numbers 0.0247 val_changed 0.058 by_level 0:0.06 1:0.19 2:0.00 3:0.00 4:0.00 (3.99s/step)
   step  5700 align 0.3551 task 0.1649 val_em 0.405 code_em 0.005 wrong_numbers 0.0261 val_changed 0.058 by_level 0:0.09 1:0.15 2:0.00 3:0.00 4:0.00 (3.99s/step)
   step  5800 align 0.2276 task 0.0792 val_em 0.415 code_em 0.000 wrong_numbers 0.0266 val_changed 0.067 by_level 0:0.06 1:0.23 2:0.00 3:0.00 4:0.00 (3.99s/step)
+  step  5900 align 0.2563 task 0.0861 val_em 0.425 code_em 0.005 wrong_numbers 0.0249 val_changed 0.075 by_level 0:0.12 1:0.19 2:0.00 3:0.00 4:0.00 (3.99s/step)
+  step  6000 align 0.2054 task 0.0787 val_em 0.400 code_em 0.000 wrong_numbers 0.0279 val_changed 0.058 by_level 0:0.12 1:0.12 2:0.00 3:0.00 4:0.00 (3.99s/step)
+  step  6100 align 0.4177 task 0.2058 val_em 0.420 code_em 0.005 wrong_numbers 0.0277 val_changed 0.067 by_level 0:0.12 1:0.15 2:0.00 3:0.00 4:0.00 (3.99s/step)
+  step  6200 align 0.2146 task 0.0653 val_em 0.400 code_em 0.015 wrong_numbers 0.0229 val_changed 0.042 by_level 0:0.12 1:0.04 2:0.00 3:0.00 4:0.00 (3.99s/step)
+giving up on heap_fix at step 6200: the loss stopped falling
+saved /mnt/nas/xiangzhg/kvskill-relay-code/runs/e2_n56c7/skills_n3k16c/m56_both_dsrV9/heap_fix_s0.pt val_em=0.400 steps=6200
+done
+[run_seq] exit 0 after 24809s
