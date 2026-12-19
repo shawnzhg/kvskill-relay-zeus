@@ -137,3 +137,29 @@ validation: 200 items, 108 must change (copying alone scores 0.460)
   step 12700 align 0.1213 task 0.0000 val_em 0.995 code_em 0.375 wrong_numbers 0.0020 val_changed 0.991 by_level 0:1.00 1:0.97 2:1.00 3:1.00 4:1.00 (0.83s/step)
   step 12800 align 0.1185 task 0.0000 val_em 0.990 code_em 0.360 wrong_numbers 0.0021 val_changed 0.981 by_level 0:1.00 1:0.97 2:1.00 3:0.95 4:1.00 (0.83s/step)
   step 12900 align 0.0945 task 0.0000 val_em 0.985 code_em 0.345 wrong_numbers 0.0021 val_changed 0.972 by_level 0:1.00 1:0.94 2:1.00 3:0.95 4:1.00 (0.83s/step)
+  step 13000 align 0.1066 task 0.0000 val_em 0.990 code_em 0.370 wrong_numbers 0.0021 val_changed 0.981 by_level 0:1.00 1:0.97 2:1.00 3:0.95 4:1.00 (0.83s/step)
+  step 13100 align 0.1006 task 0.0000 val_em 0.985 code_em 0.330 wrong_numbers 0.0022 val_changed 0.972 by_level 0:1.00 1:0.97 2:1.00 3:0.90 4:1.00 (0.83s/step)
+  step 13200 align 0.1210 task 0.0000 val_em 0.990 code_em 0.345 wrong_numbers 0.0021 val_changed 0.981 by_level 0:1.00 1:0.97 2:1.00 3:0.95 4:1.00 (0.83s/step)
+  step 13300 align 0.1051 task 0.0000 val_em 0.990 code_em 0.380 wrong_numbers 0.0020 val_changed 0.981 by_level 0:1.00 1:0.97 2:1.00 3:0.95 4:1.00 (0.83s/step)
+  step 13400 align 0.1093 task 0.0000 val_em 0.990 code_em 0.375 wrong_numbers 0.0019 val_changed 0.981 by_level 0:1.00 1:0.97 2:1.00 3:0.95 4:1.00 (0.83s/step)
+  step 13500 align 0.1103 task 0.0000 val_em 0.995 code_em 0.355 wrong_numbers 0.0021 val_changed 0.991 by_level 0:1.00 1:1.00 2:1.00 3:0.95 4:1.00 (0.83s/step)
+  step 13600 align 0.1364 task 0.0000 val_em 0.995 code_em 0.360 wrong_numbers 0.0020 val_changed 0.991 by_level 0:1.00 1:1.00 2:1.00 3:0.95 4:1.00 (0.83s/step)
+  step 13700 align 0.1112 task 0.0000 val_em 0.995 code_em 0.325 wrong_numbers 0.0022 val_changed 0.991 by_level 0:1.00 1:1.00 2:1.00 3:0.95 4:1.00 (0.83s/step)
+saved /mnt/nas/xiangzhg/kvskill-relay-code/runs/e2_n56c7/skills_n3k16c/m56_both_dsrZk102n/heap_fix_s0.pt val_em=0.993 steps=13700
+done
+[run_seq] exit 0 after 11416s
+[run_seq] start 03:30:11: code/e3_fixerr.py --sk-tag dsrZk102n
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  16%|█▋        | 119/723 [00:00<00:00, 1169.07it/s]Loading weights:  33%|███▎      | 238/723 [00:00<00:00, 1138.74it/s]Loading weights:  49%|████▉     | 354/723 [00:00<00:00, 1142.27it/s]Loading weights:  90%|████████▉ | 648/723 [00:00<00:00, 1836.95it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 1709.18it/s]
+heap_fix (dsrZk102n) on 4000 fresh repair-step inputs: overall 0.9768
+  size: 1: 0.997 (590) | 17: 0.976 (573) | 25: 0.967 (546) | 33: 0.982 (595) | 41: 0.966 (551) | 49: 0.950 (558) | 9: 0.998 (587)
+  case: no change needed: 0.998 (1728) | swap: 0.960 (2272)
+  level: 0: 0.997 (590) | 1: 0.972 (534) | 2: 0.946 (484) | 3: 0.917 (400) | 4: 0.947 (264)
+  cross block: False: 0.983 (1191) | True: 0.935 (1081)
+  parent-child margin: 1-2: 0.804 (97) | 11-25: 0.955 (576) | 3-5: 0.920 (113) | 6-10: 0.946 (203) | >25: 0.981 (1283)
+  sibling margin (2 children): 0: 0.878 (41) | 1-2: 0.893 (140) | 11-25: 0.970 (598) | 3-5: 0.941 (220) | 6-10: 0.934 (304) | >25: 0.981 (643) | one child: 0.979 (326)
+  min margin: 0: 0.878 (41) | 1-2: 0.859 (234) | 11-25: 0.988 (737) | 3-5: 0.939 (311) | 6-10: 0.952 (435) | >25: 0.994 (514)
+  error kinds: {'swap input: only the 2 swap cells wrong (value damage)': 56, 'swap input: other damage': 21, 'swap input: no swap (output = input)': 10, 'swap input: cells off by <= 2 elsewhere': 3, 'unchanged input: bigger damage': 2, 'unchanged input: some cell off by <= 2': 1}
+  examples: [{'size': 12, 'i': 2, 'm': 5, 'x_i': 59, 'x_m': 39, 'sib': [39, 39], 'wrong_cells': [(5, 59, 39)]}, {'size': 46, 'i': 17, 'm': 36, 'x_i': 45, 'x_m': 39, 'sib': [50, 39], 'wrong_cells': [(17, 39, 45), (36, 45, 30)]}, {'size': 54, 'i': 12, 'm': 25, 'x_i': 74, 'x_m': 58, 'sib': [58, 61], 'wrong_cells': [(26, 61, 67)]}, {'size': 30, 'i': 12, 'm': 26, 'x_i': 91, 'x_m': 77, 'sib': [101, 77], 'wrong_cells': [(26, 91, 19)]}, {'size': 34, 'i': 2, 'm': 6, 'x_i': 88, 'x_m': 24, 'sib': [25, 24], 'wrong_cells': [(5, 25, 85), (6, 88, 28)]}, {'size': 48, 'i': 2, 'm': 6, 'x_i': 52, 'x_m': 26, 'sib': [27, 26], 'wrong_cells': [(6, 52, 25)]}]
+done /mnt/nas/xiangzhg/kvskill-relay-code/runs/e2_n56c7/analysis/fixerr_dsrZk102n.json
+[run_seq] exit 0 after 192s
