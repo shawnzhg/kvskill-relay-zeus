@@ -1,2 +1,21 @@
 node=zeus gpu=1 NVIDIA RTX A6000, 49140 MiB start=2026-12-19 07:11:12 cmd=[code/run_seq.py E1_N=56 E2_CHUNK=7 E2_OPR=128 E3_NARROW=0.5 E3_ORACLE=runs/e2/analysis/cbook_n3k16c.pt code/e3_dsr.py train --names heap_fix --m 56 --tag n3k16c --echo 1 --n-train 0 --bs 48 --dec-blocks 4 --val-every 100 --giveup-step 0 --wall-min 600 --lr 1.5e-4 --stop-em 1.01 --sk-tag dsrZk102n2 --steps 10000 --init-path runs/e2_n56c7/skills_n3k16c/m56_both_dsrZk102n/heap_fix_s0.pt :: E1_N=56 E2_CHUNK=7 E2_OPR=128 E2_ECHO=1 E3_ORACLE=runs/e2/analysis/cbook_n3k16c.pt code/e3_fixerr.py --sk-tag dsrZk102n2]
 E1_K=102 E1_KFMT=num3 E3_ARGCODE=1 E3_CELL=1 E3_HEAPMIX=1 KV_SNAP=/mnt/nas/xiangzhg/models/Qwen3.5-4B 
+[run_seq] start 07:11:12: code/e3_dsr.py train --names heap_fix --m 56 --tag n3k16c --echo 1 --n-train 0 --bs 48 --dec-blocks 4 --val-every 100 --giveup-step 0 --wall-min 600 --lr 1.5e-4 --stop-em 1.01 --sk-tag dsrZk102n2 --steps 10000 --init-path runs/e2_n56c7/skills_n3k16c/m56_both_dsrZk102n/heap_fix_s0.pt
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 128/723 [00:00<00:00, 1267.57it/s]Loading weights:  35%|███▌      | 255/723 [00:00<00:00, 1193.05it/s]Loading weights:  52%|█████▏    | 379/723 [00:00<00:00, 1195.99it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 1753.54it/s]
+model loaded; cmd=train bs=48 gpu=NVIDIA RTX A6000 echo=1
+=== train heap_fix seed 0
+initialised from runs/e2_n56c7/skills_n3k16c/m56_both_dsrZk102n/heap_fix_s0.pt (val_em 0.9930078125372529, 13700 steps, addr 0)
+oracle code book runs/e2/analysis/cbook_n3k16c.pt: the encoder and decoder are not used
+validation: 200 items, 108 must change (copying alone scores 0.460)
+  step   100 align 0.1215 task 0.0000 val_em 0.995 code_em 0.335 wrong_numbers 0.0022 val_changed 0.991 by_level 0:1.00 1:1.00 2:1.00 3:0.95 4:1.00 (1.53s/step)
+  step   200 align 0.1323 task 0.0000 val_em 0.990 code_em 0.315 wrong_numbers 0.0022 val_changed 0.981 by_level 0:1.00 1:1.00 2:1.00 3:0.90 4:1.00 (1.55s/step)
+  step   300 align 0.1204 task 0.0000 val_em 0.990 code_em 0.320 wrong_numbers 0.0023 val_changed 0.981 by_level 0:1.00 1:0.97 2:1.00 3:0.95 4:1.00 (1.56s/step)
+  step   400 align 0.1034 task 0.0000 val_em 0.990 code_em 0.335 wrong_numbers 0.0022 val_changed 0.981 by_level 0:1.00 1:0.97 2:1.00 3:0.95 4:1.00 (1.57s/step)
+  step   500 align 0.1119 task 0.0000 val_em 0.995 code_em 0.335 wrong_numbers 0.0021 val_changed 0.991 by_level 0:1.00 1:1.00 2:1.00 3:0.95 4:1.00 (1.57s/step)
+  step   600 align 0.1075 task 0.0000 val_em 0.985 code_em 0.275 wrong_numbers 0.0022 val_changed 0.972 by_level 0:1.00 1:0.97 2:0.96 3:0.95 4:1.00 (1.57s/step)
+  step   700 align 0.1232 task 0.0000 val_em 0.975 code_em 0.310 wrong_numbers 0.0025 val_changed 0.963 by_level 0:1.00 1:0.97 2:0.96 3:0.95 4:0.90 (1.57s/step)
+  step   800 align 0.1395 task 0.0000 val_em 0.980 code_em 0.350 wrong_numbers 0.0023 val_changed 0.963 by_level 0:1.00 1:0.97 2:0.96 3:0.95 4:0.90 (1.58s/step)
+  step   900 align 0.1153 task 0.0000 val_em 0.975 code_em 0.295 wrong_numbers 0.0023 val_changed 0.954 by_level 0:1.00 1:0.94 2:1.00 3:0.90 4:0.90 (1.58s/step)
+  step  1000 align 0.1150 task 0.0000 val_em 0.985 code_em 0.325 wrong_numbers 0.0022 val_changed 0.972 by_level 0:1.00 1:0.97 2:1.00 3:0.90 4:1.00 (1.58s/step)
+  step  1100 align 0.1168 task 0.0000 val_em 0.985 code_em 0.285 wrong_numbers 0.0025 val_changed 0.972 by_level 0:1.00 1:0.97 2:1.00 3:0.95 4:0.90 (1.58s/step)
