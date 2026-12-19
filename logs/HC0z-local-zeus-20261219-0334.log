@@ -157,3 +157,22 @@ validation: 200 items, 108 must change (copying alone scores 0.460)
   step 14700 align 0.1048 task 0.0000 val_em 0.990 code_em 0.425 wrong_numbers 0.0018 val_changed 0.981 by_level 0:1.00 1:1.00 2:1.00 3:0.90 4:1.00 (0.84s/step)
   step 14800 align 0.1070 task 0.0000 val_em 0.990 code_em 0.405 wrong_numbers 0.0019 val_changed 0.981 by_level 0:1.00 1:1.00 2:1.00 3:0.90 4:1.00 (0.84s/step)
   step 14900 align 0.1186 task 0.0000 val_em 0.990 code_em 0.395 wrong_numbers 0.0019 val_changed 0.981 by_level 0:1.00 1:1.00 2:1.00 3:0.90 4:1.00 (0.84s/step)
+  step 15000 align 0.1205 task 0.0000 val_em 0.990 code_em 0.415 wrong_numbers 0.0018 val_changed 0.981 by_level 0:1.00 1:1.00 2:1.00 3:0.90 4:1.00 (0.84s/step)
+saved /mnt/nas/xiangzhg/kvskill-relay-code/runs/e2_n56c7/skills_n3k16c/m56_both_dsrZk102c/heap_fix_s0.pt val_em=0.993 steps=15000
+done
+[run_seq] exit 0 after 12652s
+[run_seq] start 07:05:26: code/e3_fixerr.py --sk-tag dsrZk102c
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 117/723 [00:00<00:00, 1145.83it/s]Loading weights:  32%|███▏      | 232/723 [00:00<00:00, 1109.59it/s]Loading weights:  48%|████▊     | 344/723 [00:00<00:00, 1100.02it/s]Loading weights:  82%|████████▏ | 590/723 [00:00<00:00, 1624.29it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 1656.17it/s]
+heap_fix (dsrZk102c) on 4000 fresh repair-step inputs: overall 0.9715
+  size: 1: 0.992 (590) | 17: 0.967 (573) | 25: 0.971 (546) | 33: 0.970 (595) | 41: 0.953 (551) | 49: 0.957 (558) | 9: 0.990 (587)
+  case: no change needed: 0.998 (1728) | swap: 0.952 (2272)
+  level: 0: 0.980 (590) | 1: 0.964 (534) | 2: 0.952 (484) | 3: 0.927 (400) | 4: 0.898 (264)
+  cross block: False: 0.973 (1191) | True: 0.928 (1081)
+  parent-child margin: 1-2: 0.454 (97) | 11-25: 0.969 (576) | 3-5: 0.903 (113) | 6-10: 0.961 (203) | >25: 0.984 (1283)
+  sibling margin (2 children): 0: 0.902 (41) | 1-2: 0.871 (140) | 11-25: 0.953 (598) | 3-5: 0.945 (220) | 6-10: 0.944 (304) | >25: 0.974 (643) | one child: 0.957 (326)
+  min margin: 0: 0.902 (41) | 1-2: 0.709 (234) | 11-25: 0.986 (737) | 3-5: 0.949 (311) | 6-10: 0.977 (435) | >25: 0.996 (514)
+  error kinds: {'swap input: only the 2 swap cells wrong (value damage)': 64, 'swap input: other damage': 22, 'swap input: no swap (output = input)': 21, 'unchanged input: some cell off by <= 2': 4, 'swap input: cells off by <= 2 elsewhere': 3}
+  examples: [{'size': 51, 'i': 4, 'm': 9, 'x_i': 59, 'x_m': 40, 'sib': [40, 44], 'wrong_cells': [(9, 59, 50)]}, {'size': 22, 'i': 5, 'm': 11, 'x_i': 86, 'x_m': 84, 'sib': [84, 94], 'wrong_cells': [(5, 84, 86), (11, 86, 84)]}, {'size': 37, 'i': 8, 'm': 17, 'x_i': 92, 'x_m': 53, 'sib': [53, 54], 'wrong_cells': [(8, 53, 54), (18, 54, 92)]}, {'size': 34, 'i': 16, 'm': 33, 'x_i': 92, 'x_m': 87, 'sib': [87, None], 'wrong_cells': [(16, 87, 28)]}, {'size': 46, 'i': 17, 'm': 36, 'x_i': 45, 'x_m': 39, 'sib': [50, 39], 'wrong_cells': [(17, 39, 45)]}, {'size': 50, 'i': 24, 'm': 49, 'x_i': 75, 'x_m': 73, 'sib': [73, None], 'wrong_cells': [(49, 75, 73)]}]
+done /mnt/nas/xiangzhg/kvskill-relay-code/runs/e2_n56c7/analysis/fixerr_dsrZk102c.json
+[run_seq] exit 0 after 176s
