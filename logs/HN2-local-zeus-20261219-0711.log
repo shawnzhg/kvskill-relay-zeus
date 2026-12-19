@@ -98,3 +98,31 @@ validation: 200 items, 108 must change (copying alone scores 0.460)
   step  8800 align 0.1085 task 0.0000 val_em 0.990 code_em 0.390 wrong_numbers 0.0019 val_changed 0.981 by_level 0:1.00 1:0.97 2:1.00 3:0.95 4:1.00 (1.60s/step)
   step  8900 align 0.1064 task 0.0000 val_em 0.990 code_em 0.400 wrong_numbers 0.0019 val_changed 0.981 by_level 0:1.00 1:0.97 2:1.00 3:0.95 4:1.00 (1.60s/step)
   step  9000 align 0.1044 task 0.0000 val_em 0.990 code_em 0.425 wrong_numbers 0.0018 val_changed 0.981 by_level 0:1.00 1:0.97 2:1.00 3:1.00 4:0.90 (1.60s/step)
+  step  9100 align 0.1234 task 0.0000 val_em 0.990 code_em 0.400 wrong_numbers 0.0019 val_changed 0.981 by_level 0:1.00 1:0.97 2:1.00 3:1.00 4:0.90 (1.60s/step)
+  step  9200 align 0.1130 task 0.0000 val_em 0.990 code_em 0.385 wrong_numbers 0.0019 val_changed 0.981 by_level 0:1.00 1:0.97 2:1.00 3:0.95 4:1.00 (1.60s/step)
+  step  9300 align 0.1396 task 0.0000 val_em 0.990 code_em 0.410 wrong_numbers 0.0019 val_changed 0.981 by_level 0:1.00 1:0.97 2:1.00 3:1.00 4:0.90 (1.60s/step)
+  step  9400 align 0.1098 task 0.0000 val_em 0.990 code_em 0.420 wrong_numbers 0.0019 val_changed 0.981 by_level 0:1.00 1:0.97 2:1.00 3:1.00 4:0.90 (1.60s/step)
+  step  9500 align 0.1176 task 0.0000 val_em 0.995 code_em 0.395 wrong_numbers 0.0018 val_changed 0.991 by_level 0:1.00 1:0.97 2:1.00 3:1.00 4:1.00 (1.60s/step)
+  step  9600 align 0.1117 task 0.0000 val_em 0.990 code_em 0.385 wrong_numbers 0.0019 val_changed 0.981 by_level 0:1.00 1:0.97 2:1.00 3:1.00 4:0.90 (1.60s/step)
+  step  9700 align 0.1110 task 0.0000 val_em 0.990 code_em 0.420 wrong_numbers 0.0018 val_changed 0.981 by_level 0:1.00 1:0.97 2:1.00 3:1.00 4:0.90 (1.60s/step)
+  step  9800 align 0.1176 task 0.0000 val_em 0.990 code_em 0.410 wrong_numbers 0.0019 val_changed 0.981 by_level 0:1.00 1:0.97 2:1.00 3:1.00 4:0.90 (1.60s/step)
+  step  9900 align 0.1093 task 0.0000 val_em 0.995 code_em 0.400 wrong_numbers 0.0019 val_changed 0.991 by_level 0:1.00 1:0.97 2:1.00 3:1.00 4:1.00 (1.60s/step)
+  step 10000 align 0.1606 task 0.0000 val_em 0.995 code_em 0.405 wrong_numbers 0.0018 val_changed 0.991 by_level 0:1.00 1:0.97 2:1.00 3:1.00 4:1.00 (1.60s/step)
+saved /mnt/nas/xiangzhg/kvskill-relay-code/runs/e2_n56c7/skills_n3k16c/m56_both_dsrZk102n2/heap_fix_s0.pt val_em=0.998 steps=10000
+done
+[run_seq] exit 0 after 15997s
+[run_seq] start 11:37:49: code/e3_fixerr.py --sk-tag dsrZk102n2
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  16%|█▋        | 118/723 [00:00<00:00, 1157.89it/s]Loading weights:  32%|███▏      | 234/723 [00:00<00:00, 1157.75it/s]Loading weights:  48%|████▊     | 350/723 [00:00<00:00, 1153.05it/s]Loading weights:  86%|████████▌ | 622/723 [00:00<00:00, 1765.62it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 1720.33it/s]
+heap_fix (dsrZk102n2) on 4000 fresh repair-step inputs: overall 0.9730
+  size: 1: 0.998 (590) | 17: 0.972 (573) | 25: 0.967 (546) | 33: 0.975 (595) | 41: 0.958 (551) | 49: 0.950 (558) | 9: 0.988 (587)
+  case: no change needed: 0.997 (1728) | swap: 0.955 (2272)
+  level: 0: 0.990 (590) | 1: 0.963 (534) | 2: 0.944 (484) | 3: 0.915 (400) | 4: 0.939 (264)
+  cross block: False: 0.977 (1191) | True: 0.930 (1081)
+  parent-child margin: 1-2: 0.763 (97) | 11-25: 0.953 (576) | 3-5: 0.947 (113) | 6-10: 0.936 (203) | >25: 0.973 (1283)
+  sibling margin (2 children): 0: 0.927 (41) | 1-2: 0.864 (140) | 11-25: 0.958 (598) | 3-5: 0.945 (220) | 6-10: 0.934 (304) | >25: 0.974 (643) | one child: 0.979 (326)
+  min margin: 0: 0.927 (41) | 1-2: 0.829 (234) | 11-25: 0.978 (737) | 3-5: 0.949 (311) | 6-10: 0.947 (435) | >25: 0.990 (514)
+  error kinds: {'swap input: only the 2 swap cells wrong (value damage)': 63, 'swap input: other damage': 23, 'swap input: no swap (output = input)': 10, 'swap input: cells off by <= 2 elsewhere': 7, 'unchanged input: bigger damage': 3, 'unchanged input: some cell off by <= 2': 2}
+  examples: [{'size': 16, 'i': 6, 'm': 14, 'x_i': 90, 'x_m': 79, 'sib': [97, 79], 'wrong_cells': [(14, 90, 79)]}, {'size': 45, 'i': 0, 'm': 1, 'x_i': 82, 'x_m': 27, 'sib': [27, 39], 'wrong_cells': [(19, 79, 77)]}, {'size': 10, 'i': 1, 'm': 4, 'x_i': 33, 'x_m': 31, 'sib': [51, 31], 'wrong_cells': [(1, 31, 33)]}, {'size': 49, 'i': 15, 'm': 32, 'x_i': 84, 'x_m': 58, 'sib': [101, 58], 'wrong_cells': [(15, 58, 85)]}, {'size': 46, 'i': 17, 'm': 36, 'x_i': 45, 'x_m': 39, 'sib': [50, 39], 'wrong_cells': [(17, 39, 45), (36, 45, 39)]}, {'size': 30, 'i': 12, 'm': 26, 'x_i': 91, 'x_m': 77, 'sib': [101, 77], 'wrong_cells': [(26, 91, 17)]}]
+done /mnt/nas/xiangzhg/kvskill-relay-code/runs/e2_n56c7/analysis/fixerr_dsrZk102n2.json
+[run_seq] exit 0 after 175s
